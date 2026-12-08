@@ -1,6 +1,6 @@
 # Planning smarter training weeks for runners with reinforcement learning
 
-> Used training logs from 74 competitive runners to learn when to push, hold or ease off training load. The learned plans score about **27% higher** than the athletes' own choices on a reward that favours steady progress and penalises sudden load spikes.
+> Used training logs from 74 competitive runners to learn when to cut, hold, build or spike weekly training load. The learned plans score about **27% higher** than the athletes' own choices on a reward built from training volume and the runners' own rating of training success.
 
 ![Policy comparison](reports/figures/policy_comparison.png)
 
@@ -15,7 +15,7 @@ The same technique (learning a decision policy from historical data) applies to 
 - **Split:** 60 athletes for learning, 14 held out for checking
 
 ## Approach
-1. **Turn logs into a decision problem (MDP):** 36 states built from load level, acute:chronic workload ratio (ACWR), recovery and session intensity, and 4 actions (ease, hold, build, push).
+1. **Turn logs into a decision problem (MDP):** 36 states built from load level, acute:chronic workload ratio (ACWR), recovery and session intensity, and 4 actions based on the change in weekly load (cut, hold, build, spike).
 2. **Solve it exactly** with dynamic programming (value and policy iteration) to get a benchmark.
 3. **Learn from simulation** with Monte Carlo, TD(0), SARSA and Q-learning in a custom Gym-style `RunnerEnv`.
 4. **Deep RL:** a Deep Q-Network on the continuous features, with ablations of experience replay and the target network.
