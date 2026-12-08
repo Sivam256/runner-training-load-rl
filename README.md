@@ -1,6 +1,6 @@
 # Planning smarter training weeks for runners with reinforcement learning
 
-> Used 7 years of training logs from 74 competitive runners to learn when to push, hold or ease off training load. The learned plans score about **27% higher** than the athletes' own choices on a reward that favours steady progress and penalises sudden load spikes.
+> Used training logs from 74 competitive runners to learn when to push, hold or ease off training load. The learned plans score about **27% higher** than the athletes' own choices on a reward that favours steady progress and penalises sudden load spikes.
 
 ![Policy comparison](reports/figures/policy_comparison.png)
 
@@ -38,7 +38,7 @@ The same technique (learning a decision policy from historical data) applies to 
 ## Key findings
 - **Learned policies clearly beat the historical behaviour** on the training athletes (9.38 vs 7.39).
 - **Q-learning, SARSA, actor-critic and PPO all recover almost exactly the optimal plan**, which shows the methods were implemented correctly.
-- **A baseline adds a 98% cut in the noise of policy-gradient updates**, which is why it trains so much better than plain REINFORCE.
+- **Adding a baseline cut the noise in policy-gradient updates by about 99%**, which is why it trains so much better than plain REINFORCE.
 - **Honest limitation:** on held-out athletes a simple "always hold" plan scores slightly higher, and injury labels could not be reliably time-aligned, so this study makes **no injury-prevention claim**. A real deployment would need validated injury timing and a prospective trial.
 
 ![DQN ablation](reports/figures/dqn_ablation.png)
